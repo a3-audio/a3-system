@@ -256,10 +256,16 @@ class BuildDepends(unittest.TestCase):
             self.assertIn(name, needed)
         self.assertEqual(needed, sorted(set(needed)))
 
+    def test_a3_tunes_builds_against_the_openssl_libcurl(self):
+        needed = self.depends_of(("a3-tunes",))
+        self.assertIn("libcurl4-openssl-dev", needed)
+        self.assertNotIn("libcurl4-gnutls-dev", needed)
+
     def test_a_line_without_a3_tunes_does_not(self):
         needed = self.depends_of(("a3-mixer/a3-mixer-ui",))
         self.assertNotIn("libgtest-dev", needed)
         self.assertNotIn("libavformat-dev", needed)
+        self.assertNotIn("libcurl4-openssl-dev", needed)
 
     def test_forky_needs_the_tunes_libs_and_trixie_does_not(self):
         lines = build_line.load_lines()

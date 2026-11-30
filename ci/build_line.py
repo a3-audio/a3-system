@@ -37,10 +37,12 @@ ROLE_OF_PATH = {
 # Paths that have no installer role (A3 Tunes is no role: it is installed
 # from the archive, not by the installer) name their build packages here.
 # A3 Tunes: JUCE with the GUI, JACK, FFmpeg for a3-mkv-format, GoogleTest
-# (find_package(GTest REQUIRED) is unconditional) and zlib.
+# (find_package(GTest REQUIRED) is unconditional), zlib, and libcurl (OpenSSL
+# flavour) because JUCE speaks HTTPS only through curl.
 EXTRA_BUILD_PACKAGES = {
     "a3-tunes": ("libjack-jackd2-dev", "libavcodec-dev", "libavformat-dev",
-                 "libavutil-dev", "libswresample-dev", "libgtest-dev", "zlib1g-dev"),
+                 "libavutil-dev", "libswresample-dev", "libgtest-dev", "zlib1g-dev",
+                 "libcurl4-openssl-dev"),
 }
 CI_TOOLS = ("git", "python3", "dpkg-dev", "build-essential", "ccache",
             "ca-certificates", "curl", "gnupg")

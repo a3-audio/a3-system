@@ -17,7 +17,7 @@ from ci import build_line  # noqa: E402
 
 UMBRELLA = Path("/umbrella")
 SHA = {
-    "a3-core": "c" * 40, "a3-stemdeck": "d" * 40, "a3-mixer": "e" * 40,
+    "a3-core": "c" * 40, "a3-tunes": "1" * 40, "a3-stemdeck": "d" * 40, "a3-mixer": "e" * 40,
     "a3-motion": "a" * 40, "analyzer-in-core": "b" * 40, "ui-in-motion": "f" * 40,
     "ui-in-mixer": "7" * 40,
     "umbrella": "9" * 40,
@@ -43,7 +43,7 @@ class FakeGit:
             return SHA["umbrella"] + "\n"
         assert git_args[0] == "ls-tree", git_args
         rev, path = git_args[1], git_args[2]
-        if folder == str(UMBRELLA) and path in ("a3-core", "a3-stemdeck", "a3-mixer", "a3-motion"):
+        if folder == str(UMBRELLA) and path in ("a3-core", "a3-stemdeck", "a3-mixer", "a3-motion", "a3-tunes"):
             return f"160000 commit {SHA[path]}\t{path}\n"
         nested = {("a3-motion", "a3-motion-ui"): "ui-in-motion", ("a3-mixer", "a3-mixer-ui"): "ui-in-mixer",
                   ("a3-core", "a3-beat-analyzer"): "analyzer-in-core"}
@@ -155,7 +155,7 @@ class Main(unittest.TestCase):
         code, out, err = self.run_main(["forky", "--repo", str(UMBRELLA)],
                                        self.fake_builder("amd64"))
         self.assertEqual(code, 0, err)
-        self.assertEqual(len(out.splitlines()), 7)
+        self.assertEqual(len(out.splitlines()), 8)
 
     def test_the_second_recipe_failing_names_the_repo_and_recipe(self):
         git = FakeGit()
@@ -184,6 +184,16 @@ class Main(unittest.TestCase):
         forky = [b for b in lines["forky"]["builds"] if b["path"] == "a3-core"]
         self.assertEqual(forky, [{"path": "a3-core", "recipes": ["packaging/app", "packaging"]}])
 
+    def test_forky_builds_a3_tunes_and_trixie_does_not(self):
+        lines = build_line.load_lines()
+        self.assertIn({"path": "a3-tunes", "recipes": ["packaging"]}, lines["forky"]["builds"])
+        self.assertNotIn("a3-tunes", [b["path"] for b in lines["trixie"]["builds"]])
+
+    def test_a3_tunes_is_built_at_the_umbrellas_pin(self):
+        built = commands(line(paths=("a3-tunes",)))
+        self.assertEqual(built[0][3], "/umbrella/a3-tunes")
+        self.assertEqual(built[0][5], SHA["a3-tunes"])
+
     def test_a_deb_whose_architecture_differs_from_the_line_stops_the_build(self):
         code, out, err = self.run_main(["forky", "--repo", str(UMBRELLA)],
                                        self.fake_builder("arm64"))
@@ -200,7 +210,8 @@ class EveryPathHasItsRole(unittest.TestCase):
         for suite, line in build_line.load_lines().items():
             for build in line["builds"]:
                 if build["path"] != build_line.UMBRELLA_PATH:
-                    self.assertIn(build["path"], build_line.ROLE_OF_PATH, suite)
+                    self.assertIn(build["path"], 
+                                  set(build_line.ROLE_OF_PATH) | set(build_line.EXTRA_BUILD_PACKAGES), suite)
 
 
 class BuildDepends(unittest.TestCase):
@@ -233,6 +244,27 @@ class BuildDepends(unittest.TestCase):
                               capture_output=True, text=True, cwd="/")
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertIn("ccache", done.stdout.split())
+
+    def depends_of(self, paths):
+        sys.path.insert(0, str(REPO))
+        return build_line.build_depends(line(paths=paths))
+
+    def test_a_line_with_a3_tunes_gets_its_extra_build_packages(self):
+        needed = self.depends_of(("a3-tunes",))
+        for name in ("libgtest-dev", "libjack-jackd2-dev", "libavformat-dev",
+                     "libasound2-dev", "zlib1g-dev"):
+            self.assertIn(name, needed)
+        self.assertEqual(needed, sorted(set(needed)))
+
+    def test_a_line_without_a3_tunes_does_not(self):
+        needed = self.depends_of(("a3-mixer/a3-mixer-ui",))
+        self.assertNotIn("libgtest-dev", needed)
+        self.assertNotIn("libavformat-dev", needed)
+
+    def test_forky_needs_the_tunes_libs_and_trixie_does_not(self):
+        lines = build_line.load_lines()
+        self.assertIn("libgtest-dev", build_line.build_depends(lines["forky"]))
+        self.assertNotIn("libgtest-dev", build_line.build_depends(lines["trixie"]))
 
     def test_build_depends_include_the_ci_tools(self):
         self.assertLessEqual(set(build_line.CI_TOOLS), set(self.forky_depends()))

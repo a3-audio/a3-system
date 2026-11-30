@@ -34,6 +34,14 @@ ROLE_OF_PATH = {
     "a3-motion/a3-motion-ui": "motion",
     "a3-core/a3-beat-analyzer": "core",
 }
+# Paths that have no installer role (A3 Tunes is no role: it is installed
+# from the archive, not by the installer) name their build packages here.
+# A3 Tunes: JUCE with the GUI, JACK, FFmpeg for a3-mkv-format, GoogleTest
+# (find_package(GTest REQUIRED) is unconditional) and zlib.
+EXTRA_BUILD_PACKAGES = {
+    "a3-tunes": ("libjack-jackd2-dev", "libavcodec-dev", "libavformat-dev",
+                 "libavutil-dev", "libswresample-dev", "libgtest-dev", "zlib1g-dev"),
+}
 CI_TOOLS = ("git", "python3", "dpkg-dev", "build-essential", "ccache",
             "ca-certificates", "curl", "gnupg")
 
@@ -146,11 +154,14 @@ def role_build_packages(role):
 def build_depends(line):
     sys.path.insert(0, str(HERE.parent))  # run as a script, the repo root is not on the path
     from installer import roles
+    from installer.roles.base import JUCE_PACKAGES
     needed = set(CI_TOOLS)
     for build in line["builds"]:
         role = ROLE_OF_PATH.get(build["path"])
         if role:
             needed.update(role_build_packages(roles.BY_NAME[role]))
+        if build["path"] in EXTRA_BUILD_PACKAGES:
+            needed.update(JUCE_PACKAGES, EXTRA_BUILD_PACKAGES[build["path"]])
     return sorted(needed)
 
 

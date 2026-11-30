@@ -40,6 +40,25 @@ on its own path.
 How to set it up and run it: the
 [a3-stem-separator README](https://github.com/a3-audio/a3-stem-separator#readme).
 
+## Install from the A³ apt archive
+
+The package `a3-update` installs each machine's updater for a signed A³ release; the other A³ packages come from the same archive. Add the signed archive once (suite `forky`: Debian testing, amd64; `trixie`: Debian 13 or Raspberry Pi OS, arm64), then install:
+
+```sh
+SUITE=forky   # or trixie
+wget -qO- https://a3-audio.github.io/a3-system/KEY.gpg | sudo gpg --dearmor -o /usr/share/keyrings/a3-audio.gpg
+sudo tee /etc/apt/sources.list.d/a3-audio.sources >/dev/null <<EOF
+Types: deb
+URIs: https://a3-audio.github.io/a3-system
+Suites: $SUITE
+Components: main
+Signed-By: /usr/share/keyrings/a3-audio.gpg
+EOF
+sudo apt update && sudo apt install a3-update
+```
+
+More: [installing A³](https://a3-audio.github.io/a3-doc/configuration/install.html).
+
 ## Getting started
 
 ```bash

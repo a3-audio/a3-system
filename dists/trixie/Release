@@ -1,0 +1,10 @@
+Origin: a3-audio
+Label: a3-system
+Suite: trixie
+Codename: trixie
+Date: Tue, 01 Dec 2026 21:43:47 +0000
+Architectures: arm64
+Components: main
+SHA256:
+ 5f17789a017f3e8d63ba4e682b5c69d71926f42b974fe75577960ff7898417c2 7030 main/binary-arm64/Packages
+ f6cc4bfe1eec55733ee90ec43c13fe6766ef8ae4d1178e4ebdb66877ccce808e 2916 main/binary-arm64/Packages.gz

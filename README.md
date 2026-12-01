@@ -14,8 +14,10 @@ It is made of four parts:
 
 This repository carries all of them as submodules, together with the docs; the
 [beat-analyzer](https://a3-audio.github.io/a3-doc/user/beat-analyzer.html) comes
-inside a3-core, the stem separator inside a3-stemdeck, and a3-pro-dj (the pro-DJ,
-planned) sits beside them. One clone gives a set of states that belong together.
+inside a3-core, the stem separator inside a3-stemdeck (it is also the separation service,
+a server for stem separation over HTTP, API v1 in its `service/api-v1.md`; the container image
+is not published yet), and a3-pro-dj (A³'s DJ knowledge, plus the pro-DJ application,
+which is still on a feature branch) sits beside them. One clone gives a set of states that belong together.
 
 ![Four StemDecks around the A³ desk and A³ Motion, each deck playing its own track](https://a3-audio.github.io/img/a3-setup.jpg)
 

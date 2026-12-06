@@ -261,6 +261,10 @@ class BuildDepends(unittest.TestCase):
         self.assertIn("libcurl4-openssl-dev", needed)
         self.assertNotIn("libcurl4-gnutls-dev", needed)
 
+    def test_a3_tunes_builds_against_rubber_band(self):
+        """The GUI's decks (a3-deck) key-lock through Rubber Band: pkg-config rubberband."""
+        self.assertIn("librubberband-dev", self.depends_of(("a3-tunes",)))
+
     def test_a_line_without_a3_tunes_does_not(self):
         needed = self.depends_of(("a3-mixer/a3-mixer-ui",))
         self.assertNotIn("libgtest-dev", needed)

@@ -38,11 +38,12 @@ ROLE_OF_PATH = {
 # from the archive, not by the installer) name their build packages here.
 # A3 Tunes: JUCE with the GUI, JACK, FFmpeg for a3-mkv-format, GoogleTest
 # (find_package(GTest REQUIRED) is unconditional), zlib, and libcurl (OpenSSL
-# flavour) because JUCE speaks HTTPS only through curl.
+# flavour) because JUCE speaks HTTPS only through curl, and Rubber Band for the
+# key lock of the GUI's decks (the deck engine a3-deck).
 EXTRA_BUILD_PACKAGES = {
     "a3-tunes": ("libjack-jackd2-dev", "libavcodec-dev", "libavformat-dev",
                  "libavutil-dev", "libswresample-dev", "libgtest-dev", "zlib1g-dev",
-                 "libcurl4-openssl-dev"),
+                 "libcurl4-openssl-dev", "librubberband-dev"),
 }
 CI_TOOLS = ("git", "python3", "dpkg-dev", "build-essential", "ccache",
             "ca-certificates", "curl", "gnupg")

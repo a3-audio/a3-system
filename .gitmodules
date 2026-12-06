@@ -58,3 +58,6 @@
 [submodule "a3-analysis"]
 	path = a3-analysis
 	url = https://github.com/a3-audio/a3-analysis
+[submodule "a3-deck"]
+	path = a3-deck
+	url = https://github.com/a3-audio/a3-deck

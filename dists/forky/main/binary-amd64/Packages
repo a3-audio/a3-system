@@ -1,0 +1,190 @@
+Package: a3-core
+Version: 03.5+11
+Architecture: amd64
+Maintainer: Rafjagger
+Depends: a3-core-app (= 03.5+11), systemd, git, vim, i3, htop, linux-image-rt-amd64, liblo-tools, x11vnc, xserver-xorg-video-dummy, xserver-xorg-video-amdgpu, curl, net-tools, xinit, sudo, wget, gpg, build-essential, cmake, pkg-config, linuxptp, libjack-jackd2-dev, libsamplerate0-dev, libgtk2.0-0, pcmanfm, tree, x11-utils, x11-xserver-utils, i3status, dex, unclutter-xfixes, maim, ffmpeg, xclip, brightnessctl, openssh-server
+Recommends: beat-analyzer (>= 03.0+64), onboard
+Conflicts: wpasupplicant, modemmanager, blueman, bluetooth,bluez, bluez-obexd, network-manager, plymouth, cron, gnome-keyring, gnome-accessibility-themes, gnome-keyring-pkcs11, gnome-themes-extra, gnome-themes-extra-data, dhcpcd-base, gvfs-common, gvfs-daemons, gvfs-fuse, gvfs-libs, i3lock, a3-engine
+Breaks: beat-analyzer (<< 03.0+64)
+Replaces: wpasupplicant, modemmanager, blueman, bluetooth,bluez, bluez-obexd, network-manager, plymouth, cron, gnome-keyring, gnome-accessibility-themes, gnome-keyring-pkcs11, gnome-themes-extra, gnome-themes-extra-data, dhcpcd-base, gvfs-common, gvfs-daemons, gvfs-fuse, gvfs-libs, i3lock, i3lock, a3-engine
+Filename: pool/main/a/a3-core/a3-core_03.5+11_amd64.deb
+Size: 84488
+MD5sum: 34a744a169ac8ecf3ed36520d13da218
+SHA1: bd0b45210ba2e2d0d6c66460dbd81a63c20db46c
+SHA256: 5c1844f8e895a7e45f224b4324f8d59175c70febde8d9a54fcf50d135eb26b38
+Section: sound
+Priority: optional
+Description: A3 Core: the Core machine's deployment
+ The deployment around the A3 program (a3-core-app, at this version): the user
+ units of the a3-main group, the network, display, realtime and PipeWire
+ configuration of a Core machine, and the questions asked at install time.
+ It takes the machine over -- network-manager, wpasupplicant, bluez and their
+ kind conflict with it -- and installs the RT kernel; a laptop wants only
+ a3-core-app.
+
+Package: a3-core-app
+Version: 03.5+11
+Architecture: amd64
+Maintainer: Rafjagger
+Depends: libasound2t64 (>= 1.2.13), libc6 (>= 2.43), libegl1, libfftw3-single3 (>= 3.3.11), libfontconfig1 (>= 2.12.6), libfreetype6 (>= 2.13.1), libgcc-s1 (>= 4.0), libgl1, libjack-jackd2-0 (>= 1.9.10+20150825) | libjack-0.125, libstdc++6 (>= 14), pipewire, pipewire-jack, wireplumber, jack-example-tools
+Breaks: a3-core (<< 03.5+11), a3-engine
+Replaces: a3-core (<< 03.5+11), a3-engine
+Filename: pool/main/a/a3-core-app/a3-core-app_03.5+11_amd64.deb
+Size: 13393524
+MD5sum: 8db728ea98194d3897be49b49f1e2250
+SHA1: 20ea0ca901d64d8deba3bc25cbd868c0e1ba8976
+SHA256: 6731dd3c8b6ccc16c31ee2b4a5825edd5e3b4dbc0105434b64df8f2daf279476
+Section: sound
+Priority: optional
+Description: A3 Core: the a3-core program
+ The A3 program /usr/bin/a3-core: the window, the Core and the audio engine as
+ roles of one binary, and their systemd user units (a3-engine.service,
+ a3-core.service, a3-core-window.service), none enabled by this package. It
+ reads the OSC address truth from /usr/share/a3/a3-osc.json, its config from
+ ~/.config/a3/engine/engine.json or /usr/share/a3-engine/engine.json, and the
+ speaker layouts and IEM data from /usr/share/a3-engine/spatial. A headless
+ JACK host for parity and load runs is shipped as a tool.
+ .
+ Installs on any machine. JACK programs find PipeWire's libjack system-wide,
+ and the audio group may run realtime. The Core machine's deployment around
+ it is the package a3-core.
+
+Package: a3-desk
+Version: 03.5+0
+Architecture: amd64
+Maintainer: Rafjagger
+Depends: libc6 (>= 2.43), libfontconfig1 (>= 2.12.6), libfreetype6 (>= 2.13.1), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 14), libx11-6, libxext6, libxrandr2, libxinerama1, libxcursor1
+Filename: pool/main/a/a3-desk/a3-desk_03.5+0_amd64.deb
+Size: 2559088
+MD5sum: 1c33ce84727a0d2095310fc59b109a06
+SHA1: 97af4f16be319ac96c7edd3a7e4a6dccb2605b58
+SHA256: 1a69be64c9fb1ebc447356f63e877050c3b113685ff4d707f0326b6750731c23
+Section: sound
+Priority: optional
+Description: A3 Desk, the A3 Mixer on a screen
+ The virtual desk of the A3 system: the A3 Mixer's layout on any machine of
+ the A3 network -- a second operator, or a stand-in for the hardware desk.
+ It sends what the hardware sends and shows what A3 Core reports; Core
+ follows up to four. Opened by hand (a3-desk); no service.
+
+Package: a3-motion-ui
+Version: 03.5+0
+Architecture: amd64
+Maintainer: Rafjagger
+Depends: libatomic1 (>= 4.8), libc6 (>= 2.43), libegl1, libfontconfig1 (>= 2.12.6), libfreetype6 (>= 2.13.1), libgcc-s1 (>= 3.4), libgl1, libserial1 (>= 1.0.0+git20250903), libstdc++6 (>= 14), x11-utils, x11-xserver-utils, python3, ffmpeg
+Recommends: onboard, dbus-bin, i3
+Filename: pool/main/a/a3-motion-ui/a3-motion-ui_03.5+0_amd64.deb
+Size: 6786196
+MD5sum: 9524e5b9f5e7f5159e8fb87fae6cd2a1
+SHA1: c49c211434a3c395a27e3161e25a6365b68ded2a
+SHA256: 527ab7a5e8d04cbf3bf4b1add5e9864d2dc321d818ad784e65a7b45e51f5514c
+Section: sound
+Priority: optional
+Description: A3 Motion UI, the touch surface of the A3 Motion controller
+ Records and plays movement trajectories for four channels and sends
+ them to A3 Core over OSC; it renders no audio. Runs as the systemd user
+ unit a3-motion.service on i3 workspace 1; the panel is found by its USB ID.
+ .
+ User data stays when the package is removed or purged: settings, skins
+ and the pattern library in ~/.local/share/a3-motion, the log in
+ ~/.local/state/a3-motion. The shipped defaults in /usr/share/a3-motion-ui
+ are copied there at the start, never moved or written over: a file you
+ changed stays, and a newer shipped version goes beside it as
+ <name>.shipped.
+
+Package: a3tunes
+Version: 03.5+88
+Architecture: amd64
+Maintainer: Rafjagger
+Depends: libavcodec63 (>= 7:9.1), libavformat63 (>= 7:9.1), libavutil61 (>= 7:9.1), libc6 (>= 2.43), libcurl4t64 (>= 7.16.2), libegl1, libfontconfig1 (>= 2.12.6), libfreetype6 (>= 2.13.1), libgcc-s1 (>= 4.0), libgl1, libjack-jackd2-0 (>= 1.9.10+20150825) | libjack-0.125, librubberband3 (>= 4.0.0+dfsg), libstdc++6 (>= 14), libswresample7 (>= 7:9.1), zlib1g (>= 1:1.1.4), pipewire-jack, python3, libxcursor1, libxinerama1, libxi6, libxrandr2, libxss1
+Recommends: ffmpeg
+Filename: pool/main/a/a3tunes/a3tunes_03.5+88_amd64.deb
+Size: 9489100
+MD5sum: 69aa7aebdd04f1cc3db2762047ae6a4d
+SHA1: 3862c38f93231712a48bcb2960f8722f0dd22035
+SHA256: 59b5122e65e4677664bad1bacfee118d76db52742a52011b59409aebaa4eaa5d
+Section: sound
+Priority: optional
+Description: A3 Tunes, the track preparation of the A3 system
+ Turns a track into the .a3mkv file StemDeck plays: the original, four
+ stems, the beat grid and section features, the waveform and A3 Motion
+ events. a3tunes is the command-line tool, a3tunes-gui the editor with its
+ 3D preview over JACK, a3t the tool for the .a3mkv format itself. The stem
+ separator is not part of the package: `a3tunes setup` installs it into a
+ Python venv with /usr/lib/a3tunes/setup-separator-venv.sh.
+ .
+ User data stays when the package is removed or purged: the Modal token in
+ ~/.config/a3-tunes, the library index, playlists, kept stems and the
+ separator venv in ~/.local/share/a3-tunes, and the tracks, .a3mkv files
+ and their *.a3events.json sidecars wherever they were written.
+
+Package: beat-analyzer
+Version: 03.5+0
+Architecture: amd64
+Maintainer: Rafjagger
+Depends: libc6 (>= 2.43), libgcc-s1 (>= 3.0), libjack-jackd2-0 (>= 1.9.10+20150825) | libjack-0.125, libsamplerate0 (>= 0.1.7), libstdc++6 (>= 13.1)
+Suggests: jackd2 | pipewire-jack
+Filename: pool/main/b/beat-analyzer/beat-analyzer_03.5+0_amd64.deb
+Size: 130800
+MD5sum: 3b4812bca3add623cd797f10fc9100d8
+SHA1: 22d987d0e81f084bed259b909f6c62bef017aaf4
+SHA256: b620e87a760949d55cf206f85ec20f67bfe9c7593ae86aefac22caa278d0dbf4
+Section: sound
+Priority: optional
+Description: real-time beat clock over JACK, sent as OSC
+ Tracks the tempo of a JACK input (BTrack), follows an external clock or a
+ Pioneer Pro DJ Link master; sends /beat as OSC to the targets in its
+ config. It does not meter: the A3 engine measures /vu. Works with any JACK
+ server, PipeWire's included, and needs nothing else of the A3 system.
+ .
+ Runs as the systemd user unit beat-analyzer.service, which is not enabled
+ on install: systemctl --user enable --now beat-analyzer. The config is
+ ~/.config/beat-analyzer/beat-analyzer.env, made from the shipped example
+ on the first start and never written over; files in its conf.d/ follow
+ it, a later one winning. It stays when the package is removed or purged.
+
+Package: stemdeck
+Version: 03.5+21
+Architecture: amd64
+Maintainer: Rafjagger
+Depends: libasound2t64 (>= 1.2.13), libavcodec63 (>= 7:9.1), libavformat63 (>= 7:9.1), libavutil61 (>= 7:9.1), libc6 (>= 2.43), libfontconfig1 (>= 2.12.6), libfreetype6 (>= 2.13.1), libgcc-s1 (>= 4.0), libjack-jackd2-0 (>= 1.9.10+20150825) | libjack-0.125, librubberband3 (>= 4.0.0+dfsg), libstdc++6 (>= 14), ethtool, pipewire-jack, jack-example-tools, xdotool, x11-xserver-utils, x11-utils, python3, onboard
+Recommends: i3
+Filename: pool/main/s/stemdeck/stemdeck_03.5+21_amd64.deb
+Size: 6889172
+MD5sum: 1c9d12d6c6612e575bada365460d89fb
+SHA1: 49572a6fb8df5111777cec67ee0b761314fe980d
+SHA256: c84f68ed5dce544fff1af6ae746045931ec215e27e194cc96f133b7503385a93
+Section: sound
+Priority: optional
+Description: StemDeck, the stem player of the A3 system
+ Four decks of stems over JACK, a FLAC recorder on the JACK inputs
+ rec_L/rec_R, and the A3 beat clock. Runs as the systemd user unit
+ stemdeck.service on i3 workspace 2.
+ .
+ User data stays when the package is removed or purged: the settings in
+ ~/.config/StemDeck, the recordings in ~/.local/share/stemdeck, and the
+ stem library wherever stemFolder names it.
+
+Package: a3-update
+Version: 03.5+20
+Architecture: all
+Maintainer: Rafjagger
+Depends: python3, gpgv
+Recommends: sudo
+Filename: pool/forky/main/a/a3-update/a3-update_03.5+20_all.deb
+Size: 14312
+MD5sum: cf1bae349d20285942c62e2f199b83a2
+SHA1: 69c5cbfdef4702fb0dddfde73cc7b8cc2ed59b61
+SHA256: a521574e17c59571861ceb17d6fed9cb9f0f2bf35cbf5e37f6333c12bb9e3119
+Section: admin
+Priority: optional
+Description: A3 update, each machine's updater for a signed A3 release
+ A user service (a3-update.service) that installs the A3 packages of this
+ machine from a release of a3-system when Core asks: it downloads the
+ release's .debs for this machine, checks them against the signed
+ SHA256SUMS and hands them to the root helper /usr/lib/a3-update/a3-root,
+ which checks the signature with the A3 key, installs and holds them.
+ .
+ Root only through one sudoers line, written once by hand, never by the
+ package: aaa ALL=(root) NOPASSWD: /usr/lib/a3-update/a3-root install-release *
+

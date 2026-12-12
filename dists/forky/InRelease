@@ -1,0 +1,29 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: a3-audio
+Label: a3-system
+Suite: forky
+Codename: forky
+Date: Sat, 12 Dec 2026 10:50:25 +0000
+Architectures: amd64
+Components: main
+SHA256:
+ c216bb6796d3b4b757fa1479ef04543dc96a7fd8cac33ee3685dc1f4bf675fd7 10523 main/binary-amd64/Packages
+ d5dde393dba222c6c615820492f4a39c98aeba0a4f9378310fb09a204a2b1d4a 4081 main/binary-amd64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEE4YS0FwMXeddKBoXXZedL/pq/AHQFAmsdJvEACgkQZedL/pq/
+AHQOFxAAsd8898MGGs4c0J9bqxaSIcxyaTZX8vmVNjO3TO82qsuGj9YHg46cLxbR
+lK2UiIN+sdULmzB1WdqEc6BG0Ie+rS26qQ205TAFWxMc0bAtAK5ws2g3xNmAeb2f
+Y+QSIRVT+XHHxKigtJgqhTa2XIWm8lPutexBYSFuFPPMbNPcb3tSw44jiqfagIzl
+Y2MqWy1cVtRcTE7WNaLgL02cI+4vUb3ek1ouL9ydk1aJfnrmx4iSJa/qKlupHY+K
+f0tBeclcOuVgIDC3DIWHpPqNs5QfMI/Vb/ybg/XgoQKsl4uL2fIaK8yvErKMZAos
+5CZGAvggy++yu6TGE3JXCEcmbcn934a7+tlgdZNHf6R7lAdy98cA1sWo1yFfevz4
+hjTHEGnUFYdjLNxAYgFfDzYiNhf/KJp2iofEWwCM9DYrnvB3Oc1wyiVGdKte9Tig
+gbg2DucH8CxLAb4azp1BwNMLzXAEnP3HRpi98BFZ44HcrrQlSeb/uoUMcAkH1+Xy
+SPt9QE5ESqtnYcvlW1Ha5NB/aTw3m5V34KiDorKWLUKYt9JXAyDLbqzSC9l9frQE
+ES6JPhyN49DsktZTcpPhf052lifrqW5y3CbcwyP3CUUfVoYTDSpKwIji+OjGuaFJ
+Ee2vgKiACf/ACZiUwtXEU8tZ5EeANfYqdKBiQhFb9RyI/Xjdydg=
+=v+w1
+-----END PGP SIGNATURE-----

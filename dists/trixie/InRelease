@@ -1,0 +1,29 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: a3-audio
+Label: a3-system
+Suite: trixie
+Codename: trixie
+Date: Fri, 18 Dec 2026 22:37:19 +0000
+Architectures: arm64
+Components: main
+SHA256:
+ 94db9ee0fcc1cf8c6023540ab7b98fcf7dd00f6de5e25ac7368bacb4ea3f1ec3 7038 main/binary-arm64/Packages
+ 6d73305e8f14f860ed07cc863b3c85dae13d187e362b05ad6433bb9201d045ae 2928 main/binary-arm64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEE4YS0FwMXeddKBoXXZedL/pq/AHQFAmsltZ8ACgkQZedL/pq/
+AHR3oRAAiOEBObhhzIMGWW+Pbrd7K0SAu807U8qY6rFMvbNJLKa9N7LXjeIwht77
+VsktwnqBKNUwnz26hPHCDo+XwbnU1jSlyJmj1OxC7qzasn8xovW0yFYRrnvD2IVg
+vIbqsYCNVJkMgEaapRwCYHaNMe1MMywUE+WZvoB0nr0kHfQWnVnlOblnNBemh/Zx
+kHWlbgDvdR/2aIRmjf06Y06TpBDNmqqUugkxXTgiCU1q05xQGVeAoXjAejSR69CF
+H71oc9UDcWjuLHgJyQCQFPk+bj9QMLHuwvCJvDjgjiskptheEL4Aj/YCMSWv0L3o
+GBXRuDwuaapU1l+QwIwKzBaMoyju4cYubqP4LF3j7ZE6uWyhQFhOCccPRkbTi9XE
+qeyEclUi6xD85dS4++y5+42N//V/7D0be4Sqo+eGE4F58e+q6EovKX5yhmsIU807
+LqJb+sIFkSx+lgOsKucTwEykMqx9XovvsAezJ0k66JZLVy/sIuLHmad8FsczkrkE
+pMggRCEnttTqiZADcU68j/ChzoOjLZhwZq72kKN2S2nHxvr3UhC/wQwxnA3ioXAb
+xRT2105sWIuRti8vjTPb1gjSjYIXqyTjLNDTE4oV7mHsMwbWUesr5Yf7vdJS3tnm
+n/A1ELa0e0vdk5klz2kN4hf8GstH/d881i1sGUGqeUT8lPuNEJg=
+=1Ugs
+-----END PGP SIGNATURE-----

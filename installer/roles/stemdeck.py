@@ -110,7 +110,10 @@ class StemDeck(Role):
         # NI Stems (.stem.mp4): FFmpeg's demuxer and decoders
         "libavcodec-dev", "libavformat-dev", "libavutil-dev",
         # a3-mkv-format (.a3mkv) checks for it when it configures; StemDeck does not link it
-        "libswresample-dev")
+        "libswresample-dev",
+        # a3-analysis's key detector: libkeyfinder (its nested submodule, checked out
+        # recursively) links FFTW statically from libfftw3.a
+        "libfftw3-dev")
     needs_screen = True
 
     def configure(self, ctx):

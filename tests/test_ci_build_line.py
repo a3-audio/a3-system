@@ -265,6 +265,10 @@ class BuildDepends(unittest.TestCase):
         """The GUI's decks (a3-deck) key-lock through Rubber Band: pkg-config rubberband."""
         self.assertIn("librubberband-dev", self.depends_of(("a3-tunes",)))
 
+    def test_a3_tunes_builds_against_fftw_for_the_key_detector(self):
+        """a3-analysis builds libkeyfinder statically; it links FFTW's libfftw3.a from libfftw3-dev."""
+        self.assertIn("libfftw3-dev", self.depends_of(("a3-tunes",)))
+
     def test_a_line_without_a3_tunes_does_not(self):
         needed = self.depends_of(("a3-mixer/a3-mixer-ui",))
         self.assertNotIn("libgtest-dev", needed)

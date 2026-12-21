@@ -43,7 +43,7 @@ ROLE_OF_PATH = {
 EXTRA_BUILD_PACKAGES = {
     "a3-tunes": ("libjack-jackd2-dev", "libavcodec-dev", "libavformat-dev",
                  "libavutil-dev", "libswresample-dev", "libgtest-dev", "zlib1g-dev",
-                 "libcurl4-openssl-dev", "librubberband-dev"),
+                 "libcurl4-openssl-dev", "librubberband-dev", "libfftw3-dev"),
 }
 CI_TOOLS = ("git", "python3", "dpkg-dev", "build-essential", "ccache",
             "ca-certificates", "curl", "gnupg")

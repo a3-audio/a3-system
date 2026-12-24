@@ -1,0 +1,10 @@
+Origin: a3-audio
+Label: a3-system
+Suite: forky
+Codename: forky
+Date: Thu, 24 Dec 2026 05:56:50 +0000
+Architectures: amd64
+Components: main
+SHA256:
+ 8cc64f7357f835a78b596a7b9903a406ca215a5ed71d1a7416d1da3775d0510d 10507 main/binary-amd64/Packages
+ f128512db9c930dc10ecd4f5a8784402c831373addfefa3adeb48d47d6a47014 4077 main/binary-amd64/Packages.gz
